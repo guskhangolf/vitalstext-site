@@ -224,8 +224,6 @@ footer{padding:28px 0 36px;color:var(--muted);font-size:.88rem}
             <div class="avatar" id="chatAvatar" style="background:#0b7663">CT</div>
             <div style="min-width:0"><b id="chatTitle">Care Team — North</b><div class="small muted" id="chatSub">8 members • 5 online</div></div>
             <span class="tag ok" style="margin-left:auto">🔒 HIPAA compliant • Demo — encryption simulated</span>
-            <button type="button" class="iconbtn" id="voiceCallBtn" title="Start a HIPAA compliant voice call" aria-label="Start secure voice call">📞</button>
-            <button type="button" class="iconbtn" id="videoCallBtn" title="Start a HIPAA compliant video call" aria-label="Start secure video call">🎥</button>
           </div>
           <div class="callbar" id="callBar" hidden>
             <span id="callText">🔒 Secure call connecting…</span>
@@ -235,6 +233,8 @@ footer{padding:28px 0 36px;color:var(--muted);font-size:.88rem}
           <div class="messages" id="messages" aria-live="polite"></div>
           <form class="composer" id="composer">
             <button type="button" class="iconbtn" id="photoBtn" title="Attach a secure photo" aria-label="Attach secure photo">📷</button>
+            <button type="button" class="iconbtn" id="voiceCallBtn" title="Start a HIPAA compliant voice call" aria-label="Start secure voice call">📞</button>
+            <button type="button" class="iconbtn" id="videoCallBtn" title="Start a HIPAA compliant video call" aria-label="Start secure video call">🎥</button>
             <input type="text" id="msgInput" placeholder="Type your message here…" autocomplete="off" maxlength="300">
             <label class="toggle"><input type="checkbox" id="urgentToggle"> Mark urgent</label>
             <button class="sendbtn" type="submit">Send ➤</button>
