@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>VitalsText © 2026 — HIPAA Compliant Texting, Chatting &amp; Calling Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700;9..40,800&family=Fraunces:opsz,wght@9..144,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef3f2; --surface:#ffffff; --surface2:#f7fafa; --ink:#102326; --muted:#5d7377; --line:#dce8e6;
+  --teal:#0b7663; --teal2:#095c4d; --teal-light:#e3f2ee; --amber:#c98a12; --amber-bg:#fff6dd; --red:#b42318; --red-bg:#fef0ef;
+  --navy:#12333a; --radius:18px; --shadow:0 10px 30px rgba(16,35,38,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0a1517; --surface:#132226; --surface2:#182e33; --ink:#e8f2f0; --muted:#9ab3b0; --line:#243c40; --teal:#2db894; --teal2:#7ed9c0; --teal-light:#16382f; --amber-bg:#2a2110; --red-bg:#2e1614; --shadow:0 10px 30px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box} html{scroll-behavior:smooth}
+body{margin:0;font-family:"DM Sans",system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,[role="button"],select,summary,input:not([type="checkbox"]){min-height:36px}
+a{color:var(--teal);font-weight:700}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+h1,h2,h3{line-height:1.05;letter-spacing:-.02em}
+h1{font-family:"Fraunces",serif;font-size:clamp(2.4rem,6vw,4.2rem);margin:.15em 0}
+h2{font-size:clamp(1.6rem,3.5vw,2.2rem);margin:0 0 .4em}
+h3{font-size:1.05rem;margin:0 0 .3em}
+p{margin:.5em 0}
+.muted{color:var(--muted)} .small{font-size:.88rem}
+/* hero */
+.hero{background:var(--navy);color:#eefaf6;padding:28px 0 26px;border-bottom:4px solid var(--teal)}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:24px;align-items:start}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:#7ed9c0}
+.hero h1 span{color:#7ed9c0}
+.hero p.lead{font-size:1.12rem;color:#cfe8e2;max-width:56ch}
+.pill{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);padding:7px 12px;border-radius:999px;font-size:.88rem;font-weight:700}
+.pricebox{background:#fff;color:#102326;border-radius:16px;padding:18px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.pricebox .big{font-size:2.6rem;font-weight:800;line-height:1;color:var(--teal2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:11px 18px;font-weight:800;cursor:pointer;text-decoration:none;font-size:.95rem}
+.btn-primary{background:var(--teal);color:#fff}.btn-white{background:#fff;color:var(--navy)}.btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn:active{transform:scale(.98)}
+.trust{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.trust span{background:#ffffff;color:#102326;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 11px;font-size:.84rem;font-weight:700}
+.grid2>*,.grid3>*,.card{min-width:0}
+.card{overflow:hidden}
+table{max-width:100%}
+td,th{overflow-wrap:anywhere}
+/* sections */
+section{padding:30px 0 6px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+/* APP SHELL */
+.app{background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+.app-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 14px;background:var(--surface2);border-bottom:1px solid var(--line)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tab{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;font-weight:800;cursor:pointer;color:var(--ink)}
+.tab.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+.lockline{font-size:.84rem;font-weight:700;color:var(--teal)}
+.view{display:none}.view.active{display:block}
+/* messenger */
+.messenger{display:grid;grid-template-columns:320px 1fr;min-height:560px}
+.chatlist{border-right:1px solid var(--line);background:var(--surface)}
+.chatlist-head{padding:12px;border-bottom:1px solid var(--line)}
+.search{width:100%;padding:10px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink)}
+.chat-item{display:flex;gap:11px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:transparent;padding:13px 12px;cursor:pointer;color:var(--ink);align-items:flex-start}
+.chat-item.active{background:var(--teal-light)}
+.avatar{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;flex:0 0 auto;font-size:.92rem}
+.chat-item b{display:block;font-size:.96rem}.chat-item p{margin:0;font-size:.86rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
+.badge{margin-left:auto;background:var(--teal);color:#fff;font-size:.72rem;font-weight:800;min-width:22px;height:22px;border-radius:999px;display:grid;place-items:center;padding:0 6px}
+.chatpane{display:flex;flex-direction:column;min-width:0;background:var(--surface2)}
+.chat-head{display:flex;gap:11px;align-items:center;padding:12px 14px;background:var(--surface);border-bottom:1px solid var(--line)}
+.backbtn{display:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 12px;font-weight:800;cursor:pointer;color:var(--ink)}
+.encbar{margin:10px 14px 0;background:var(--amber-bg);border:1px solid #ecd9a0;color:#7a5a06;border-radius:10px;padding:8px 11px;font-size:.84rem;text-align:center}
+@media (prefers-color-scheme: dark){.encbar{color:#f2cd6b;border-color:#4a3a12}}
+.messages{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:9px;max-height:430px}
+.msg{max-width:78%;padding:10px 12px;border-radius:16px;font-size:.95rem;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.msg.them{background:var(--surface);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
+.msg.me{background:#d9f2e6;align-self:flex-end;border-bottom-right-radius:4px;color:#0b2e24}
+@media (prefers-color-scheme: dark){.msg.me{background:#174a3a;color:#eafff5}}
+.msg .who{font-size:.76rem;font-weight:800;color:var(--teal);margin-bottom:2px}
+.msg .meta{font-size:.72rem;color:var(--muted);text-align:right;margin-top:4px}
+.msg.urgent{outline:2px solid var(--red)}
+.photo-chip{display:flex;gap:10px;align-items:center;background:var(--surface2);border:1px dashed var(--line);border-radius:12px;padding:9px;margin-top:7px;font-size:.86rem}
+.composer{display:flex;gap:8px;padding:12px;background:var(--surface);border-top:1px solid var(--line);align-items:center;flex-wrap:wrap}
+.composer input[type="text"]{flex:1;min-width:180px;padding:11px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);font-size:1rem}
+.iconbtn{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);cursor:pointer;font-size:1.05rem}
+.sendbtn{background:var(--teal);color:#fff;border:0;border-radius:999px;padding:11px 18px;font-weight:800;cursor:pointer}
+.toggle{display:inline-flex;gap:7px;align-items:center;font-size:.86rem;font-weight:700;cursor:pointer;padding:6px 4px}
+.toggle input{width:20px;height:20px;accent-color:var(--red)}
+/* tables / lists */
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{padding:10px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tag{display:inline-block;padding:3px 8px;border-radius:999px;font-size:.76rem;font-weight:800}
+.tag.ok{background:var(--teal-light);color:var(--teal)} .tag.warn{background:var(--amber-bg);color:var(--amber)} .tag.no{background:var(--red-bg);color:var(--red)}
+.staff{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.staffcard{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--surface2)}
+.checklist{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.checklist li{display:flex;gap:11px;align-items:flex-start;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px}
+.check{width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:900;flex:0 0 auto;font-size:.85rem}
+.compare td:first-child{font-weight:800}
+.price-card{border:2px solid var(--line);border-radius:16px;padding:18px;background:var(--surface)}
+.price-card.hero-price{border-color:var(--teal);background:var(--teal-light)}
+.price-card .amt{font-size:2rem;font-weight:800;line-height:1}
+/* HIPAA highlight band + call bar */
+.hipaa-band{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center;background:var(--teal);color:#fff;border-radius:14px;padding:13px 16px;margin-top:20px;font-weight:800;font-size:1rem;text-align:center;box-shadow:var(--shadow)}
+.hipaa-band i{font-style:normal;opacity:.55;font-weight:400}
+.hipaa-band .hc{background:#fff;color:var(--teal2);border-radius:999px;padding:3px 12px;letter-spacing:.02em}
+.callbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:10px 14px 0;background:var(--navy);color:#eefaf6;border-radius:12px;padding:10px 14px;font-weight:700;font-size:.92rem}
+.callbar[hidden]{display:none}
+.nameopt{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--surface)}
+.nameopt.pick{border:2px solid var(--teal)}
+footer{padding:28px 0 36px;color:var(--muted);font-size:.88rem}
+@media(max-width:820px){
+  .hero .wrap,.grid2,.grid3,.staff{grid-template-columns:1fr}
+  .messenger{grid-template-columns:1fr}
+  .chatlist{display:block}.chatpane{display:none}
+  .messenger.show-chat .chatlist{display:none}.messenger.show-chat .chatpane{display:flex}
+  .backbtn{display:inline-flex}
+  .messages{max-height:52vh}
+  table thead{display:none} table,tr,td{display:block;width:100%} tr{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:6px;background:var(--surface)} td{border:0;padding:6px 8px}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">HIPAA Compliant • Global Healthcare Privacy • Texting, Chatting &amp; Calling • Web &amp; App</div>
+      <h1>Vitals<span>Text</span> <span style="font-size:.32em;vertical-align:super;letter-spacing:0">© 2026</span></h1>
+      <p class="lead"><strong>The HIPAA compliant texting, chatting &amp; calling app for healthcare teams — on the web and on your phone.</strong> WhatsApp-simple and Signal-strong, with the legal and admin controls HIPAA demands: visit updates, wound photos, shift handoffs, on-call escalations, and secure voice &amp; video calls — without ever using a staff member's personal text messages. Built for family medicine clinics, home health &amp; hospice agencies, nursing homes, hospitals, and assisted &amp; independent living communities. <strong>And built for the world:</strong> VitalsText is designed to meet healthcare patient-privacy compliance needs in every country — not just HIPAA in the United States.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+        <a class="btn btn-white" href="#demo">Try the live demo ↓</a>
+        <a class="btn" style="background:transparent;border:1.5px solid rgba(255,255,255,.4);color:#fff" href="#pricing">See plans from $19</a>
+      </div>
+      <div class="trust"><span>🛡️ HIPAA compliant by design</span><span>🌍 Global healthcare privacy — GDPR, PIPEDA, DPDP, LGPD &amp; more</span><span>💬 Texting • Chat • Voice &amp; video calls</span><span>🔒 E2E encryption — planned design</span><span>📋 Audit log — simulated in demo</span><span>✍️ BAA at launch — not yet signed</span><span>⚡ Instant revoke — simulated in demo</span></div>
+      <p class="small" style="color:#9fc9be;margin-top:12px">Demo only — every person, patient, and message below is fictional. No real patient information is used or stored.</p>
+      <p class="small" style="color:#9fc9be;margin-top:6px">VitalsText © 2026<br>Developed by Gulrez Khan, Atul Malhotra, and Rubina Bakshi</p>
+    </div>
+    <aside class="pricebox" aria-label="Price highlight">
+      <div class="small" style="font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#5d7377">First month free — every plan</div>
+      <div class="big">$19<span style="font-size:1.1rem;color:#102326">/mo to start</span></div>
+      <p style="margin:.3em 0"><strong>Priced by team size, not per person.</strong> Up to 5 staff is $19/mo; larger teams step up gently — 50+ staff is unlimited at $99.99/mo. No sales call, no long contract.</p>
+      <ul style="margin:8px 0;padding-left:18px">
+        <li>First month free on every plan</li>
+        <li>HIPAA compliant texting, group chat &amp; calling included</li>
+        <li>Unlimited secure chats &amp; groups</li>
+        <li>On-call escalation included</li>
+        <li>Cancel anytime</li>
+      </ul>
+      <p class="small muted">Compare: Spruce is $24 <em>per user</em> — $120/mo for just 5 staff. OhMD starts at $300/mo flat.</p>
+    </aside>
+  </div>
+</header>
+
+<main class="wrap">
+
+<div class="hipaa-band" role="note"><span class="hc">HIPAA Compliant</span><span>Secure Texting</span><i>•</i><span>Group Chatting</span><i>•</i><span>Voice &amp; Video Calling</span><i>•</i><span>On the Web &amp; In the App</span><i>•</i><span>Privacy Compliant Worldwide</span></div>
+
+<!-- WHAT'S INCLUDED -->
+<section style="padding-top:22px">
+  <div class="grid3">
+    <div class="card"><h3>💬 HIPAA compliant texting</h3><p class="small muted">One-to-one secure texts between nurses, therapists, office staff, and on-call clinicians — patient updates off personal phones, every message audit-logged.</p></div>
+    <div class="card"><h3>👥 HIPAA compliant group chat</h3><p class="small muted">Care-team group chats for visit updates, wound photos, shift handoffs, and schedule changes — the whole team in one compliant thread.</p></div>
+    <div class="card"><h3>📞 HIPAA compliant calling</h3><p class="small muted">Secure voice and video calls inside the same app — no personal numbers exchanged, no calls happening outside the audit trail. Try the call buttons in the demo below.</p></div>
+  </div>
+  <p class="small muted" style="text-align:center;margin-top:12px">One HIPAA compliant app for texting, chatting, and calling — in any web browser, and as an app on your team's phones.</p>
+</section>
+
+<!-- GLOBAL COMPLIANCE -->
+<section>
+  <div class="card" style="border:2px solid var(--teal)">
+    <div class="eyebrow" style="color:var(--teal)">🌍 Global Compliance</div>
+    <h2 style="margin-top:6px">HIPAA compliant in the US — built for healthcare privacy compliance in every country</h2>
+    <p style="max-width:78ch">Patient privacy is the law everywhere, not just in America. VitalsText is built on one global privacy core — encryption, audit logs, access control, instant staff revoke, retention controls, and breach-response — designed to meet each country's healthcare patient-privacy compliance needs, so the same secure texting, chatting, and calling works for care teams wherever they are.</p>
+    <div class="grid3" style="margin-top:14px">
+      <div class="nameopt"><b>🇺🇸 United States</b><p class="small muted"><strong>HIPAA</strong> — privacy &amp; security rules, BAA at launch, full audit trail.</p></div>
+      <div class="nameopt"><b>🇪🇺 Europe &amp; 🇬🇧 United Kingdom</b><p class="small muted"><strong>GDPR &amp; UK GDPR</strong> — lawful handling of health data, data-subject rights, EU/UK data protection by design.</p></div>
+      <div class="nameopt"><b>🇨🇦 Canada</b><p class="small muted"><strong>PIPEDA</strong> plus provincial health-privacy laws such as Ontario's PHIPA.</p></div>
+      <div class="nameopt"><b>🇮🇳 India</b><p class="small muted"><strong>DPDP Act</strong> consent and notice rules, aligned with ABDM / ABHA health-data standards.</p></div>
+      <div class="nameopt"><b>🇦🇺 Australia</b><p class="small muted"><strong>Privacy Act &amp; Australian Privacy Principles</strong> for health information, plus My Health Record requirements.</p></div>
+      <div class="nameopt"><b>🇧🇷 Brazil &amp; worldwide</b><p class="small muted"><strong>LGPD</strong> in Brazil, PDPL in the Gulf states, and each market's local healthcare privacy law — one compliant platform, configured per country for retention, consent, hosting, and breach reporting.</p></div>
+    </div>
+    <p class="small muted" style="margin-top:12px">How it works in practice: the global core is built in from the start, and each country's specific package — local hosting where required, that country's retention period, consent wording, and breach-reporting clock — is switched on as VitalsText launches in that market, India first after the US.</p>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section id="demo">
+  <h2>Try it — HIPAA compliant texting, chatting &amp; calling, live in your browser</h2>
+  <p class="muted" style="max-width:72ch">The demo below is set in a home health agency, but the same screens fit a clinic front desk, a nursing-home floor, or a hospital unit. Tap a conversation, send a message, place a secure voice or video call with the buttons in the chat header, mark a message urgent, revoke a staff member in Admin. Every action writes to the Audit Log — just like the real product would. Nothing you type here leaves this page.</p>
+
+  <div class="app" id="appShell">
+    <div class="app-top">
+      <div class="tabs" role="tablist" aria-label="Demo views">
+        <button class="tab active" data-view="chats">💬 Chats</button>
+        <button class="tab" data-view="oncall">📟 On-Call</button>
+        <button class="tab" data-view="directory">👥 Directory</button>
+        <button class="tab" data-view="audit">📋 Audit Log <span id="auditCount"></span></button>
+        <button class="tab" data-view="admin">🛡️ Admin</button>
+      </div>
+      <div class="lockline">● HIPAA compliant demo session — encryption simulated &nbsp;•&nbsp; Signed in as Dana Whitfield, Administrator (fictional)</div>
+    </div>
+
+    <!-- CHATS VIEW -->
+    <div class="view active" id="view-chats">
+      <div class="messenger" id="messenger">
+        <div class="chatlist">
+          <div class="chatlist-head"><input class="search" id="chatSearch" type="search" placeholder="Search chats or staff…" aria-label="Search chats"></div>
+          <div id="chatList"></div>
+        </div>
+        <div class="chatpane">
+          <div class="chat-head">
+            <button class="backbtn" id="backBtn">← Chats</button>
+            <div class="avatar" id="chatAvatar" style="background:#0b7663">CT</div>
+            <div style="min-width:0"><b id="chatTitle">Care Team — North</b><div class="small muted" id="chatSub">8 members • 5 online</div></div>
+            <span class="tag ok" style="margin-left:auto">🔒 HIPAA compliant • Demo — encryption simulated</span>
+            <button type="button" class="iconbtn" id="voiceCallBtn" title="Start a HIPAA compliant voice call" aria-label="Start secure voice call">📞</button>
+            <button type="button" class="iconbtn" id="videoCallBtn" title="Start a HIPAA compliant video call" aria-label="Start secure video call">🎥</button>
+          </div>
+          <div class="callbar" id="callBar" hidden>
+            <span id="callText">🔒 Secure call connecting…</span>
+            <button type="button" class="btn" id="endCallBtn" style="background:var(--red);color:#fff;padding:8px 14px">End call</button>
+          </div>
+          <div class="encbar">🔒 Demo simulation: in the live product, messages and calls would be end-to-end encrypted and logged for HIPAA audit. Patient initials only — never full names in chat.</div>
+          <div class="messages" id="messages" aria-live="polite"></div>
+          <form class="composer" id="composer">
+            <button type="button" class="iconbtn" id="photoBtn" title="Attach a secure photo" aria-label="Attach secure photo">📷</button>
+            <input type="text" id="msgInput" placeholder="Type a secure message…" autocomplete="off" maxlength="300">
+            <label class="toggle"><input type="checkbox" id="urgentToggle"> Mark urgent</label>
+            <button class="sendbtn" type="submit">Send ➤</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- ON CALL -->
+    <div class="view" id="view-oncall" style="padding:18px">
+      <div class="grid2">
+        <div class="card" style="box-shadow:none">
+          <h3>📟 On-call tonight — Tue Dec 22</h3>
+          <p><strong>Primary:</strong> Maria Delgado, RN — until 7:00 AM<br><strong>Backup:</strong> James Carter, PT<br><strong>Hospice on-call:</strong> Priya Nair, RN</p>
+          <p class="small muted">If the primary doesn't acknowledge an urgent message in 10 minutes, VitalsText auto-escalates to backup, then to the administrator. Every step is logged.</p>
+          <button class="btn btn-primary" id="escalateBtn">Simulate urgent escalation</button>
+          <p class="small" id="escalateOut" style="font-weight:700"></p>
+        </div>
+        <div class="card" style="box-shadow:none">
+          <h3>This week's schedule</h3>
+          <table><tr><th>Night</th><th>Primary</th><th>Backup</th></tr>
+          <tr><td>Mon</td><td>M. Delgado, RN</td><td>J. Carter, PT</td></tr>
+          <tr><td>Tue</td><td>M. Delgado, RN</td><td>J. Carter, PT</td></tr>
+          <tr><td>Wed</td><td>P. Nair, RN</td><td>S. Brooks, LVN</td></tr>
+          <tr><td>Thu</td><td>T. Nguyen, RN</td><td>M. Delgado, RN</td></tr>
+          <tr><td>Fri–Sun</td><td>Rotating</td><td>Admin on call</td></tr></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- DIRECTORY -->
+    <div class="view" id="view-directory" style="padding:18px">
+      <h3 style="margin-bottom:12px">Staff directory — Sunrise Home Health (Demo Agency) • 8 active staff</h3>
+      <div class="staff" id="staffGrid"></div>
+    </div>
+
+    <!-- AUDIT -->
+    <div class="view" id="view-audit" style="padding:18px">
+      <h3>Audit log — who saw what, and when</h3>
+      <p class="small muted">HIPAA requires this trail. Auditors and administrators can export it anytime. Entries from your actions in this demo appear at the top.</p>
+      <div style="overflow:auto"><table><thead><tr><th>Time</th><th>Person</th><th>Action</th><th>Detail</th></tr></thead><tbody id="auditBody"></tbody></table></div>
+      <button class="btn btn-ghost" id="exportBtn" style="margin-top:12px">⬇ Download audit log (CSV)</button>
+    </div>
+
+    <!-- ADMIN -->
+    <div class="view" id="view-admin" style="padding:18px">
+      <div class="grid2">
+        <div>
+          <h3>Access control — the button WhatsApp doesn't have</h3>
+          <p class="small muted">When someone leaves the agency, revoke them here. They lose access instantly, on every device — and it lands in the audit log. Try it:</p>
+          <div id="adminList" style="display:grid;gap:10px;margin-top:10px"></div>
+        </div>
+        <div class="card" style="box-shadow:none">
+          <h3>Agency settings</h3>
+          <ul class="checklist">
+            <li><span class="check">✓</span><div><b>Auto-lock after 2 minutes</b><br><span class="small muted">App locks itself on idle phones left in cars and visit bags.</span></div></li>
+            <li><span class="check">✓</span><div><b>Two-factor login (MFA) on</b><br><span class="small muted">Required for every staff sign-in.</span></div></li>
+            <li><span class="check">✓</span><div><b>Messages auto-expire in 30 days</b><br><span class="small muted">Care notes belong in the chart — chat keeps a short, audited window.</span></div></li>
+            <li><span class="check">✓</span><div><b>Screenshots flagged</b><br><span class="small muted">Attempts are logged and the admin is notified.</span></div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO IT'S FOR -->
+<section>
+  <h2>One HIPAA compliant app, every kind of care team</h2>
+  <p class="muted" style="max-width:72ch">HIPAA applies the same way whether the patient is in a hospital bed, a nursing-home room, or their own living room — and VitalsText covers texting, group chat, and calling in that one compliant place. If your staff text about patients today, this is built for you:</p>
+  <div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
+    <div class="nameopt"><b>🩺 Family medicine &amp; primary care clinics</b><p class="small muted">Referral follow-ups, lab-result coordination, and front-desk to provider messages — off personal phones.</p></div>
+    <div class="nameopt"><b>🏠 Home health agencies</b><p class="small muted">Visit updates, wound photos, and schedule changes between field nurses, therapists, and the office.</p></div>
+    <div class="nameopt"><b>🕊️ Hospice teams</b><p class="small muted">Comfort-care coordination, family-meeting planning, and after-hours on-call handoffs that never get lost.</p></div>
+    <div class="nameopt"><b>🏨 Nursing homes &amp; skilled nursing</b><p class="small muted">Shift-to-shift handoffs, fall and change-of-condition alerts, and therapy updates — all time-stamped.</p></div>
+    <div class="nameopt"><b>🏥 Hospitals &amp; hospital units</b><p class="small muted">Unit coordination and discharge planning for small and rural hospitals the enterprise giants price out.</p></div>
+    <div class="nameopt"><b>🌿 Assisted living communities</b><p class="small muted">Medication-pass notes, resident status updates, and family-care-team communication in one audited place.</p></div>
+    <div class="nameopt"><b>🔑 Independent living communities</b><p class="small muted">Wellness-check coordination and maintenance-to-care-staff messages, with the same audit trail.</p></div>
+    <div class="nameopt"><b>➕ Any other healthcare entity</b><p class="small muted">Dental, behavioral health, therapy practices, DME, pharmacies — if it handles patient information, it fits.</p></div>
+  </div>
+</section>
+
+<!-- WHY SIGNAL/WHATSAPP FAIL -->
+<section>
+  <div class="grid2">
+    <div class="card">
+      <h2 style="font-size:1.5rem">Why Signal &amp; WhatsApp fail HIPAA</h2>
+      <p>Signal's encryption is world-class — but HIPAA is not just encryption. It's encryption <em>plus</em> legal and admin controls. Signal and WhatsApp won't sign a BAA, have no audit log, and can't cut off a former employee. That's why hospitals can't legally use them for patient information.</p>
+      <table class="compare">
+        <tr><th>Requirement</th><th>Signal</th><th>WhatsApp</th><th>VitalsText</th></tr>
+        <tr><td>End-to-end encryption</td><td><span class="tag ok">Yes</span></td><td><span class="tag ok">Yes</span></td><td><span class="tag warn">Planned</span></td></tr>
+        <tr><td>Signs a BAA</td><td><span class="tag no">No</span></td><td><span class="tag no">No</span></td><td><span class="tag warn">At launch</span></td></tr>
+        <tr><td>Audit log</td><td><span class="tag no">No</span></td><td><span class="tag no">No</span></td><td><span class="tag warn">Planned</span></td></tr>
+        <tr><td>Revoke ex-staff instantly</td><td><span class="tag no">No</span></td><td><span class="tag no">No</span></td><td><span class="tag warn">Planned</span></td></tr>
+        <tr><td>On-call escalation</td><td><span class="tag no">No</span></td><td><span class="tag no">No</span></td><td><span class="tag warn">Planned</span></td></tr>
+      </table>
+      <p class="small muted">VitalsText is designed to build on the open-source Signal Protocol for encryption — proven cryptography, never hand-rolled.</p>
+    </div>
+    <div class="card">
+      <h2 style="font-size:1.5rem">The market today — and the gap</h2>
+      <p><strong>Built for big hospitals:</strong> TigerConnect, PerfectServe, Spok, Vocera — quote-only pricing, sales calls, long contracts.</p>
+      <p><strong>Built for home-based care:</strong> QliqSOFT — proof the niche pays, but not built for the smallest organizations.</p>
+      <p><strong>Built for small practices:</strong> Spruce Health ($24/user/mo) and OhMD ($300/mo flat).</p>
+      <p style="background:var(--teal-light);border-radius:12px;padding:12px"><strong>The gap VitalsText fills:</strong> the family medicine clinic, the 30-nurse home health or hospice agency, the nursing home, the small hospital, the assisted or independent living community — any team whose staff are texting patient updates from personal phones right now. Too small for the giants, overpaying per-user elsewhere. Plans from $19/mo with the first month free, set up in a day, foolproof enough for any staff member to use.</p>
+      <p class="small muted">Timing helps: federal rules are moving to make encryption and MFA mandatory in healthcare — every organization still texting the old way will have to buy something.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <h2>Priced so no small team has to stay non-compliant</h2>
+  <p class="muted" style="max-width:70ch"><strong>First month free on every plan.</strong> After that, one simple monthly price for your whole organization, based on team size — not a per-person bill that grows with every hire. No sales call, no long contract, cancel anytime.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px">
+    <div class="price-card hero-price">
+      <div class="small" style="font-weight:800;text-transform:uppercase;letter-spacing:.07em">Up to 5 staff</div>
+      <div class="amt">$19<span style="font-size:1rem">/mo</span></div>
+      <p class="small">First month free.<br>For the smallest clinics &amp; agencies.</p>
+    </div>
+    <div class="price-card">
+      <div class="small" style="font-weight:800;text-transform:uppercase;letter-spacing:.07em">Up to 10 staff</div>
+      <div class="amt">$29<span style="font-size:1rem">/mo</span></div>
+      <p class="small">First month free.</p>
+    </div>
+    <div class="price-card">
+      <div class="small" style="font-weight:800;text-transform:uppercase;letter-spacing:.07em">Up to 20 staff</div>
+      <div class="amt">$39<span style="font-size:1rem">/mo</span></div>
+      <p class="small">First month free.</p>
+    </div>
+    <div class="price-card">
+      <div class="small" style="font-weight:800;text-transform:uppercase;letter-spacing:.07em">Up to 35 staff</div>
+      <div class="amt">$49<span style="font-size:1rem">/mo</span></div>
+      <p class="small">First month free.</p>
+    </div>
+    <div class="price-card">
+      <div class="small" style="font-weight:800;text-transform:uppercase;letter-spacing:.07em">Up to 50 staff</div>
+      <div class="amt">$59<span style="font-size:1rem">/mo</span></div>
+      <p class="small">First month free.</p>
+    </div>
+    <div class="price-card">
+      <div class="small" style="font-weight:800;text-transform:uppercase;letter-spacing:.07em">50+ staff — Unlimited</div>
+      <div class="amt">$99.99<span style="font-size:1rem">/mo</span></div>
+      <p class="small">First month free.<br>For teams over 50 staff — no cap, every nurse, aide &amp; office staffer included.</p>
+    </div>
+  </div>
+  <p style="margin-top:14px">Every plan includes HIPAA compliant texting, group chat, and secure voice &amp; video calling — on the web and in the app — plus on-call escalation, audit log &amp; export, and a BAA at launch, on a platform built for healthcare patient-privacy compliance worldwide. Grow past your tier and you simply step up to the next one — never a per-seat surprise.</p>
+  <div class="grid2" style="margin-top:14px">
+    <div class="price-card">
+      <div class="small" style="font-weight:800;text-transform:uppercase;letter-spacing:.07em">Spruce Health</div>
+      <div class="amt">$24<span style="font-size:1rem">/user/mo</span></div>
+      <p>5 staff = <strong>$120/mo</strong> &nbsp;•&nbsp; 30 staff = <strong>$720/mo</strong><br>Great product — the per-user math is what hurts small organizations.</p>
+    </div>
+    <div class="price-card">
+      <div class="small" style="font-weight:800;text-transform:uppercase;letter-spacing:.07em">OhMD / TigerConnect</div>
+      <div class="amt">$300+<span style="font-size:1rem">/mo</span></div>
+      <p>OhMD from $300/mo flat.<br>TigerConnect: quote only, enterprise contract.</p>
+    </div>
+  </div>
+  <p class="small muted" style="margin-top:10px">Pilot idea: first 10 organizations — a mix of clinics, agencies, and facilities — get hands-on onboarding, first month free like everyone, for real testimonials and word-of-mouth in each care community.</p>
+</section>
+
+<!-- BUILD PLAN -->
+<section style="padding-bottom:10px">
+  <div class="card">
+    <h2 style="font-size:1.5rem">The build plan — demo first, then the real product</h2>
+    <p class="muted" style="max-width:74ch">Three phases. The demo you're using now is Phase 1. No real patient information moves until every Phase 2 item is done — that's the rule the whole plan is built around.</p>
+    <div class="grid3">
+      <div>
+        <h3>Phase 1 — Demo &amp; validation <span class="tag ok">In progress</span></h3>
+        <ul class="checklist">
+          <li><span class="check">✓</span><div><b>Working demo</b><br><span class="small muted">Chats, on-call, directory, audit log, and admin revoke — the demo on this page, with fictional data only.</span></div></li>
+          <li><span class="check">✓</span><div><b>One product for every setting</b><br><span class="small muted">Same screens and same simple ladder — $19/mo for up to 5 staff up to $99.99/mo for 50+ staff (unlimited), first month free — for clinics, home health, hospice, nursing homes, hospitals, and assisted &amp; independent living.</span></div></li>
+          <li><span class="check">→</span><div><b>Show it to owners &amp; administrators</b><br><span class="small muted">Walk the demo with decision-makers in each setting and collect what they'd need to say yes.</span></div></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Phase 2 — Production build <span class="tag warn">Not started</span></h3>
+        <ul class="checklist">
+          <li><span class="check">→</span><div><b>HIPAA-eligible hosting + signed BAA</b><br><span class="small muted">Cloud hosting under a Business Associate Agreement before a single real message exists.</span></div></li>
+          <li><span class="check">→</span><div><b>Signal Protocol encryption</b><br><span class="small muted">End-to-end encryption built on the proven open-source protocol — never hand-rolled crypto.</span></div></li>
+          <li><span class="check">→</span><div><b>Audit log, MFA, auto-lock, instant revoke</b><br><span class="small muted">The controls this demo simulates, running for real: full audit trail, two-factor login, idle auto-lock, one-tap staff offboarding.</span></div></li>
+          <li><span class="check">→</span><div><b>Security risk assessment &amp; policies</b><br><span class="small muted">Documented risk assessment, staff policies, and breach-response plan — plus an attorney check before public launch.</span></div></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Phase 3 — Pilots &amp; launch <span class="tag warn">Planned</span></h3>
+        <ul class="checklist">
+          <li><span class="check">→</span><div><b>2–3 pilots, first month free</b><br><span class="small muted">One clinic, one agency, one facility — hands-on onboarding on their size tier ($19–$99.99/mo after the free first month), real feedback, real testimonials.</span></div></li>
+          <li><span class="check">→</span><div><b>Foolproof by design</b><br><span class="small muted">The screen looks like WhatsApp on purpose. No training manual, no new habits — if staff can text, they can use it.</span></div></li>
+          <li><span class="check">→</span><div><b>Grow by word of mouth</b><br><span class="small muted">Pilot results sell the next ten organizations in each care community. Pairs naturally with charting/QA tools as a bundle.</span></div></li>
+        </ul>
+      </div>
+    </div>
+    <p class="small" style="background:var(--amber-bg);border-radius:10px;padding:10px 12px;margin-top:14px"><strong>Honest status:</strong> this page is a product demo with fictional data — Phase 1 only. No real patient data until BAA hosting, the end-to-end encryption phase, and the attorney check are complete — a live version needs every Phase 2 item finished before the first real patient message is ever sent. That checklist is the business — the chat screen is the easy part.</p>
+  </div>
+</section>
+
+</main>
+<footer><div class="wrap"><strong>VitalsText © 2026</strong> — the HIPAA compliant texting, chatting &amp; calling app for healthcare teams, on the web and in the app. Built for healthcare patient-privacy compliance worldwide — HIPAA (US), GDPR (EU/UK), PIPEDA (Canada), DPDP Act (India), Privacy Act (Australia), LGPD (Brazil), and local health-privacy laws in every country served.<br>Fictional agency, staff, patients, and messages for demonstration only • Competitor prices shown as researched Dec 2026 (Spruce $24/user/mo, OhMD from $300/mo); verify before publishing marketing claims.<br><span class="small">Developed by Gulrez Khan, Atul Malhotra, and Rubina Bakshi</span></div></footer>
+
+<script>
+var staff=[
+ {id:'maria',name:'Maria Delgado',role:'RN — Field Nurse',init:'MD',color:'#0b7663',status:'Active'},
+ {id:'james',name:'James Carter',role:'PT — Therapy Lead',init:'JC',color:'#2563eb',status:'Active'},
+ {id:'priya',name:'Priya Nair',role:'RN — Hospice',init:'PN',color:'#9333ea',status:'Active'},
+ {id:'sara',name:'Sara Brooks',role:'LVN — Field Nurse',init:'SB',color:'#c2410c',status:'Active'},
+ {id:'tom',name:'Tom Nguyen',role:'RN — Intake',init:'TN',color:'#0e7490',status:'Active'},
+ {id:'dana',name:'Dana Whitfield',role:'Administrator',init:'DW',color:'#12333a',status:'Active'},
+ {id:'lee',name:'Lee Park',role:'MSW — Social Work',init:'LP',color:'#65a30d',status:'Active'},
+ {id:'ana',name:'Ana Ruiz',role:'HHA — Home Health Aide',init:'AR',color:'#be185d',status:'Active'}
+];
+var convs={
+ team:{title:'Care Team — North',sub:'8 members • 5 online',init:'CT',color:'#0b7663',preview:'Maria: Mrs. J. visit done, wound…',unread:2,messages:[
+   {who:'Maria Delgado, RN',me:false,text:'Morning team — Mrs. J. (MRN •••482) visit complete. Wound is clean, dressing changed. Photo attached securely.',time:'8:42 AM',photo:'Wound photo • Encrypted • Expires in 30 days'},
+   {who:'James Carter, PT',me:false,text:'Thanks Maria. I\'ll do her PT eval at 11 — gait was better yesterday.',time:'8:47 AM'},
+   {who:'You',me:true,text:'Perfect. Please update the visit note in the chart today — chat is for coordination, chart is the record.',time:'8:51 AM'}
+ ]},
+ maria:{title:'Maria Delgado, RN',sub:'Online • Field — North Lubbock',init:'MD',color:'#0b7663',preview:'On my way to the next visit now',unread:0,messages:[
+   {who:'Maria Delgado, RN',me:false,text:'Hi Dana — Mr. R. (•••109) asked to move tomorrow\'s visit to the afternoon. Family will be home then.',time:'9:02 AM'},
+   {who:'You',me:true,text:'Approved — I\'ll note it for scheduling. Thank you for flagging it here and not on your personal texts.',time:'9:05 AM'},
+   {who:'Maria Delgado, RN',me:false,text:'On my way to the next visit now 👍',time:'9:06 AM'}
+ ]},
+ oncall:{title:'On-Call — Tonight',sub:'Maria (primary) • James (backup)',init:'OC',color:'#b42318',preview:'Escalation test passed at 7:58 AM',unread:1,messages:[
+   {who:'System',me:false,text:'On-call handoff complete. Maria Delgado is primary until 7:00 AM. Urgent messages unanswered in 10 min auto-escalate.',time:'7:55 AM'},
+   {who:'System',me:false,text:'Escalation test passed at 7:58 AM — backup acknowledged in 2 minutes.',time:'7:58 AM'}
+ ]},
+ hospice:{title:'Hospice Comfort Team',sub:'Priya, Lee, Dana + 2',init:'HC',color:'#9333ea',preview:'Priya: Family meeting set for 3 PM',unread:0,messages:[
+   {who:'Priya Nair, RN',me:false,text:'Family meeting for Mr. A. (•••773) is set for 3 PM. Family asked for the chaplain to join.',time:'8:15 AM'},
+   {who:'Lee Park, MSW',me:false,text:'I\'ll bring the advance directive paperwork. See you there.',time:'8:20 AM'}
+ ]},
+ sched:{title:'Scheduling',sub:'Tom, Dana + office',init:'SC',color:'#0e7490',preview:'Tom: Thursday is fully covered now',unread:0,messages:[
+   {who:'Tom Nguyen, RN',me:false,text:'Thursday is fully covered now — Ana picked up the last visit. No gaps.',time:'Yesterday'},
+   {who:'You',me:true,text:'Excellent. Post Friday\'s gaps here when they\'re final.',time:'Yesterday'}
+ ]}
+};
+var current='team';
+var audit=[
+ {time:'9:06 AM',who:'Maria Delgado, RN',action:'Message sent',detail:'Direct chat with Administrator'},
+ {time:'8:58 AM',who:'Dana Whitfield, Admin',action:'Photo viewed',detail:'Wound photo in Care Team — North'},
+ {time:'8:42 AM',who:'Maria Delgado, RN',action:'Photo uploaded',detail:'Encrypted attachment, 30-day expiry'},
+ {time:'7:58 AM',who:'System',action:'Escalation test',detail:'Backup acknowledged in 2 min'},
+ {time:'7:30 AM',who:'James Carter, PT',action:'Signed in',detail:'MFA verified • Lubbock, TX'}
+];
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function nowTime(){var d=new Date();var h=d.getHours(),m=('0'+d.getMinutes()).slice(-2),ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+m+' '+ap;}
+function addAudit(who,action,detail){audit.unshift({time:nowTime(),who:who,action:action,detail:detail});renderAudit();}
+function renderAudit(){
+ document.getElementById('auditBody').innerHTML=audit.map(function(a){return '<tr><td>'+a.time+'</td><td><b>'+a.who+'</b></td><td>'+a.action+'</td><td>'+a.detail+'</td></tr>';}).join('');
+ document.getElementById('auditCount').textContent='('+audit.length+')';
+}
+function renderChatList(){
+ var q=(document.getElementById('chatSearch').value||'').toLowerCase();
+ document.getElementById('chatList').innerHTML=Object.keys(convs).filter(function(k){return convs[k].title.toLowerCase().indexOf(q)>-1;}).map(function(k){
+  var c=convs[k];return '<button class="chat-item'+(k===current?' active':'')+'" data-conv="'+k+'"><span class="avatar" style="background:'+c.color+'">'+c.init+'</span><span><b>'+esc(c.title)+'</b><p>'+esc(c.preview)+'</p></span>'+(c.unread?'<span class="badge">'+c.unread+'</span>':'')+'</button>';
+ }).join('');
+ var btns=document.querySelectorAll('.chat-item');
+ for(var i=0;i<btns.length;i++){btns[i].addEventListener('click',function(){openConv(this.getAttribute('data-conv'));});}
+}
+function renderMessages(){
+ var c=convs[current];
+ document.getElementById('chatTitle').textContent=c.title;
+ document.getElementById('chatSub').textContent=c.sub;
+ var av=document.getElementById('chatAvatar');av.textContent=c.init;av.style.background=c.color;
+ document.getElementById('messages').innerHTML=c.messages.map(function(m){
+  return '<div class="msg '+(m.me?'me':'them')+(m.urgent?' urgent':'')+'">'+(m.me?'':'<div class="who">'+esc(m.who)+'</div>')+'<div>'+esc(m.text)+'</div>'+(m.photo?'<div class="photo-chip">🖼️ <span><b>'+m.photo+'</b><br><span class="small muted">Tap to view — viewing is audit-logged</span></span></div>':'')+(m.urgent?'<div style="font-weight:800;color:var(--red);font-size:.78rem;margin-top:4px">🚨 URGENT — escalation timer started</div>':'')+'<div class="meta">'+m.time+(m.me?' • ✓✓ Read':'')+'</div></div>';
+ }).join('');
+ var box=document.getElementById('messages');box.scrollTop=box.scrollHeight;
+}
+function openConv(k){current=k;convs[k].unread=0;renderChatList();renderMessages();document.getElementById('messenger').classList.add('show-chat');addAudit('Dana Whitfield, Admin','Conversation opened',convs[k].title);}
+document.getElementById('backBtn').addEventListener('click',function(){document.getElementById('messenger').classList.remove('show-chat');});
+document.getElementById('chatSearch').addEventListener('input',renderChatList);
+document.getElementById('composer').addEventListener('submit',function(e){
+ e.preventDefault();var inp=document.getElementById('msgInput');var t=inp.value.trim();if(!t)return;
+ var urg=document.getElementById('urgentToggle').checked;
+ convs[current].messages.push({who:'You',me:true,text:t,time:nowTime(),urgent:urg});
+ convs[current].preview='You: '+t;inp.value='';document.getElementById('urgentToggle').checked=false;
+ renderMessages();renderChatList();
+ addAudit('Dana Whitfield, Admin',urg?'URGENT message sent':'Message sent','To: '+convs[current].title);
+ if(urg){setTimeout(function(){convs[current].messages.push({who:'System',me:false,text:'Urgent message acknowledged by on-call primary.',time:nowTime()});if(current)renderMessages();},1400);}
+});
+document.getElementById('photoBtn').addEventListener('click',function(){
+ convs[current].messages.push({who:'You',me:true,text:'Sharing a secure photo for care coordination.',time:nowTime(),photo:'Visit photo • Encrypted • Expires in 30 days'});
+ renderMessages();addAudit('Dana Whitfield, Admin','Photo uploaded','Encrypted attachment in '+convs[current].title);
+});
+/* tabs */
+var tabs=document.querySelectorAll('.tab');
+for(var i=0;i<tabs.length;i++){tabs[i].addEventListener('click',function(){
+ for(var j=0;j<tabs.length;j++)tabs[j].classList.remove('active');this.classList.add('active');
+ var v=this.getAttribute('data-view');var views=document.querySelectorAll('.view');
+ for(var k=0;k<views.length;k++)views[k].classList.remove('active');
+ document.getElementById('view-'+v).classList.add('active');
+});}
+function renderStaff(){
+ document.getElementById('staffGrid').innerHTML=staff.map(function(s){
+  return '<div class="staffcard"><div style="display:flex;gap:10px;align-items:center"><span class="avatar" style="background:'+s.color+';width:42px;height:42px">'+s.init+'</span><div><b>'+s.name+'</b><div class="small muted">'+s.role+'</div></div></div><div style="margin-top:9px"><span class="tag '+(s.status==='Active'?'ok':'no')+'">'+s.status+'</span> <span class="small muted">MFA on • Last active today</span></div></div>';
+ }).join('');
+ document.getElementById('adminList').innerHTML=staff.map(function(s){
+  return '<div style="display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:11px;background:var(--surface)"><span class="avatar" style="background:'+s.color+';width:40px;height:40px">'+s.init+'</span><div style="flex:1;min-width:0"><b>'+s.name+'</b><div class="small muted">'+s.role+'</div></div><span class="tag '+(s.status==='Active'?'ok':'no')+'">'+s.status+'</span><button class="btn '+(s.status==='Active'?'btn-ghost':'btn-primary')+'" data-toggle-staff="'+s.id+'" style="padding:8px 13px">'+(s.status==='Active'?'Revoke':'Restore')+'</button></div>';
+ }).join('');
+ var b=document.querySelectorAll('[data-toggle-staff]');
+ for(var i=0;i<b.length;i++){b[i].addEventListener('click',function(){
+  var id=this.getAttribute('data-toggle-staff');var s=null;for(var x=0;x<staff.length;x++)if(staff[x].id===id)s=staff[x];
+  s.status=(s.status==='Active')?'Revoked':'Active';renderStaff();
+  addAudit('Dana Whitfield, Admin',s.status==='Revoked'?'Access REVOKED':'Access restored',s.name+' — '+s.role);
+ });}
+}
+document.getElementById('escalateBtn').addEventListener('click',function(){
+ document.getElementById('escalateOut').textContent='⏱ Sent to Maria (primary) → no reply simulated → escalated to James (backup) at 10 min → acknowledged. All steps written to the audit log.';
+ addAudit('System','Urgent escalation','Primary → Backup → Acknowledged (simulation)');
+});
+document.getElementById('exportBtn').addEventListener('click',function(){
+ var csv='Time,Person,Action,Detail\n'+audit.map(function(a){return '"'+a.time+'","'+a.who+'","'+a.action+'","'+a.detail.replace(/"/g,'')+'"';}).join('\n');
+ var a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);a.download='vitalstext-audit-log-demo.csv';a.click();
+});
+/* secure calls (simulated) */
+var callTimer=null,callSecs=0,callKind='';
+function fmtCall(s){var m=('0'+Math.floor(s/60)).slice(-2),ss=('0'+(s%60)).slice(-2);return m+':'+ss;}
+function startCall(kind){
+ if(callTimer)return;
+ callKind=kind;callSecs=0;
+ var bar=document.getElementById('callBar'),txt=document.getElementById('callText');
+ bar.hidden=false;
+ txt.textContent='🔒 HIPAA compliant '+(kind==='video'?'video':'voice')+' call with '+convs[current].title+' — connecting…';
+ addAudit('Dana Whitfield, Admin','Secure '+kind+' call started','With: '+convs[current].title+' (simulation)');
+ callTimer=setInterval(function(){
+  callSecs++;
+  txt.textContent='🔒 HIPAA compliant '+(kind==='video'?'video':'voice')+' call in progress — '+convs[current].title+' • '+fmtCall(callSecs)+' • End-to-end encrypted (simulated)';
+ },1000);
+}
+function endCall(){
+ if(!callTimer)return;
+ clearInterval(callTimer);callTimer=null;
+ document.getElementById('callBar').hidden=true;
+ addAudit('Dana Whitfield, Admin','Secure '+callKind+' call ended','Duration '+fmtCall(callSecs)+' • With: '+convs[current].title+' (simulation)');
+ convs[current].messages.push({who:'System',me:false,text:'Secure '+callKind+' call ended — duration '+fmtCall(callSecs)+'. Call logged for HIPAA audit.',time:nowTime()});
+ renderMessages();
+}
+document.getElementById('voiceCallBtn').addEventListener('click',function(){startCall('voice');});
+document.getElementById('videoCallBtn').addEventListener('click',function(){startCall('video');});
+document.getElementById('endCallBtn').addEventListener('click',endCall);
+renderChatList();renderMessages();renderAudit();renderStaff();
+</script>
+</body>
+</html>
