@@ -194,7 +194,7 @@ footer{padding:28px 0 36px;color:var(--muted);font-size:.88rem}
   <h2>Try it — HIPAA compliant texting, chatting &amp; calling, live in your browser</h2>
   <div style="background:#e6f4f1;border:1.5px solid #0b7663;border-radius:14px;padding:14px 16px;max-width:72ch;margin:12px 0">
   <p style="margin:0 0 6px;font-weight:800;font-size:1.08rem">👇 Try it yourself — it's easy:</p>
-  <p style="margin:0;line-height:1.7"><b>Step 1:</b> Tap a chat below — try <b>Care Team — North</b>.<br><b>Step 2:</b> Type your message in the box at the bottom of the chat.<br><b>Step 3:</b> Tap <b>Send ➤</b>. That's it — you're chatting!<br>Want more? Tap 📞 or 🎥 next to the message box at the bottom to try a call. Tap <b>Admin</b> above to see how a staff member is removed. Everything you do is written to the <b>Audit Log</b>.</p>
+  <p style="margin:0;line-height:1.7"><b>Step 1:</b> Tap a chat below — try <b>Care Team — North</b>.<br><b>Step 2:</b> Type your message in the box at the bottom of the chat.<br><b>Step 3:</b> Tap <b>Send ➤</b>. That's it — you're chatting!<br>Want more? Tap 📞 or 🎥 at the top of the chat to call the person or the whole group. Tap 🎤 next to the message box to leave a voice message — it even types out what you said. Tap <b>Admin</b> above to see how a staff member is removed. Everything you do is written to the <b>Audit Log</b>.</p>
   <p class="muted" style="margin:8px 0 0">This demo is set in a home health agency, but the same screens fit a clinic, a nursing home, or a hospital. It uses made-up patients, and nothing you type here leaves this page.</p>
 </div>
 
@@ -224,17 +224,23 @@ footer{padding:28px 0 36px;color:var(--muted);font-size:.88rem}
             <div class="avatar" id="chatAvatar" style="background:#0b7663">CT</div>
             <div style="min-width:0"><b id="chatTitle">Care Team — North</b><div class="small muted" id="chatSub">8 members • 5 online</div></div>
             <span class="tag ok" style="margin-left:auto">🔒 HIPAA compliant • Demo — encryption simulated</span>
+            <button type="button" class="iconbtn" id="voiceCallBtn" title="Start a HIPAA compliant voice call" aria-label="Start secure voice call">📞</button>
+            <button type="button" class="iconbtn" id="videoCallBtn" title="Start a HIPAA compliant video call" aria-label="Start secure video call">🎥</button>
           </div>
           <div class="callbar" id="callBar" hidden>
             <span id="callText">🔒 Secure call connecting…</span>
             <button type="button" class="btn" id="endCallBtn" style="background:var(--red);color:#fff;padding:8px 14px">End call</button>
           </div>
           <div class="encbar">🔒 Demo simulation: in the live product, messages and calls would be end-to-end encrypted and logged for HIPAA audit. Patient initials only — never full names in chat.</div>
+          <div class="callbar" id="recBar" hidden>
+            <span id="recText">🔴 Recording… 0:00</span>
+            <button type="button" class="btn" id="recSendBtn" style="background:var(--teal);color:#fff;padding:8px 14px">Send voice message</button>
+            <button type="button" class="btn" id="recCancelBtn" style="background:var(--surface);border:1px solid var(--line);padding:8px 14px">Cancel</button>
+          </div>
           <div class="messages" id="messages" aria-live="polite"></div>
           <form class="composer" id="composer">
             <button type="button" class="iconbtn" id="photoBtn" title="Attach a secure photo" aria-label="Attach secure photo">📷</button>
-            <button type="button" class="iconbtn" id="voiceCallBtn" title="Start a HIPAA compliant voice call" aria-label="Start secure voice call">📞</button>
-            <button type="button" class="iconbtn" id="videoCallBtn" title="Start a HIPAA compliant video call" aria-label="Start secure video call">🎥</button>
+            <button type="button" class="iconbtn" id="micBtn" title="Record a voice message" aria-label="Record a voice message">🎤</button>
             <input type="text" id="msgInput" placeholder="Type your message here…" autocomplete="off" maxlength="300">
             <label class="toggle"><input type="checkbox" id="urgentToggle"> Mark urgent</label>
             <button class="sendbtn" type="submit">Send ➤</button>
@@ -499,7 +505,7 @@ function renderMessages(){
  document.getElementById('chatSub').textContent=c.sub;
  var av=document.getElementById('chatAvatar');av.textContent=c.init;av.style.background=c.color;
  document.getElementById('messages').innerHTML=c.messages.map(function(m){
-  return '<div class="msg '+(m.me?'me':'them')+(m.urgent?' urgent':'')+'">'+(m.me?'':'<div class="who">'+esc(m.who)+'</div>')+'<div>'+esc(m.text)+'</div>'+(m.photo?'<div class="photo-chip">🖼️ <span><b>'+m.photo+'</b><br><span class="small muted">Tap to view — viewing is audit-logged</span></span></div>':'')+(m.urgent?'<div style="font-weight:800;color:var(--red);font-size:.78rem;margin-top:4px">🚨 URGENT — escalation timer started</div>':'')+'<div class="meta">'+m.time+(m.me?' • ✓✓ Read':'')+'</div></div>';
+  return '<div class="msg '+(m.me?'me':'them')+(m.urgent?' urgent':'')+'">'+(m.me?'':'<div class="who">'+esc(m.who)+'</div>')+'<div>'+esc(m.text)+'</div>'+(m.photo?'<div class="photo-chip">🖼️ <span><b>'+m.photo+'</b><br><span class="small muted">Tap to view — viewing is audit-logged</span></span></div>':'')+(m.voice?'<div class="photo-chip">🎤 <span><b>Voice message \u2022 '+m.voice+'</b><br><span class="small muted">📝 Transcription: "'+esc(m.transcript)+'"</span></span></div>':'')+(m.urgent?'<div style="font-weight:800;color:var(--red);font-size:.78rem;margin-top:4px">🚨 URGENT — escalation timer started</div>':'')+'<div class="meta">'+m.time+(m.me?' • ✓✓ Read':'')+'</div></div>';
  }).join('');
  var box=document.getElementById('messages');box.scrollTop=box.scrollHeight;
 }
@@ -519,6 +525,19 @@ document.getElementById('photoBtn').addEventListener('click',function(){
  convs[current].messages.push({who:'You',me:true,text:'Sharing a secure photo for care coordination.',time:nowTime(),photo:'Visit photo • Encrypted • Expires in 30 days'});
  renderMessages();addAudit('Dana Whitfield, Admin','Photo uploaded','Encrypted attachment in '+convs[current].title);
 });
+/* voice messages (WhatsApp-style mic in the text bar) */
+var recOn=false,recSecs=0,recTimer=null;
+function fmtT(n){return Math.floor(n/60)+':'+('0'+(n%60)).slice(-2);}
+function stopRec(){recOn=false;if(recTimer)clearInterval(recTimer);document.getElementById('recBar').hidden=true;var b=document.getElementById('micBtn');b.textContent='🎤';b.style.background='';b.style.borderColor='';}
+function sendVoice(){var d=fmtT(recSecs||1);stopRec();convs[current].messages.push({who:'You',me:true,text:'🎤 Voice message ('+d+')',time:nowTime(),voice:d,transcript:"Mrs. J.'s dressing is changed and the wound looks clean. I will visit again tomorrow."});renderMessages();addAudit('Dana Whitfield, Admin','Voice message sent','Voice note '+d+' with transcription in '+convs[current].title);}
+document.getElementById('micBtn').addEventListener('click',function(){
+ if(recOn){sendVoice();return;}
+ recOn=true;recSecs=0;document.getElementById('recBar').hidden=false;document.getElementById('recText').textContent='🔴 Recording… 0:00';
+ this.textContent='⏹️';this.style.background='#fde8e8';this.style.borderColor='var(--red)';
+ recTimer=setInterval(function(){recSecs++;document.getElementById('recText').textContent='🔴 Recording… '+fmtT(recSecs);},1000);
+});
+document.getElementById('recSendBtn').addEventListener('click',sendVoice);
+document.getElementById('recCancelBtn').addEventListener('click',function(){stopRec();});
 /* tabs */
 var tabs=document.querySelectorAll('.tab');
 for(var i=0;i<tabs.length;i++){tabs[i].addEventListener('click',function(){
