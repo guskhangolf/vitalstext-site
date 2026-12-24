@@ -71,6 +71,7 @@ section{padding:30px 0 6px}
 .badge{margin-left:auto;background:var(--teal);color:#fff;font-size:.72rem;font-weight:800;min-width:22px;height:22px;border-radius:999px;display:grid;place-items:center;padding:0 6px}
 .chatpane{display:flex;flex-direction:column;min-width:0;background:var(--surface2)}
 .chat-head{display:flex;gap:11px;align-items:center;padding:12px 14px;background:var(--surface);border-bottom:1px solid var(--line)}
+@media (max-width:640px){.chat-head{flex-wrap:wrap}.chat-head>div{flex:1 1 140px}.chat-head .tag{order:5;flex:1 1 100%;margin-left:0 !important;justify-content:center;text-align:center}}
 .backbtn{display:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 12px;font-weight:800;cursor:pointer;color:var(--ink)}
 .encbar{margin:10px 14px 0;background:var(--amber-bg);border:1px solid #ecd9a0;color:#7a5a06;border-radius:10px;padding:8px 11px;font-size:.84rem;text-align:center}
 @media (prefers-color-scheme: dark){.encbar{color:#f2cd6b;border-color:#4a3a12}}
@@ -191,7 +192,11 @@ footer{padding:28px 0 36px;color:var(--muted);font-size:.88rem}
 <!-- DEMO -->
 <section id="demo">
   <h2>Try it — HIPAA compliant texting, chatting &amp; calling, live in your browser</h2>
-  <p class="muted" style="max-width:72ch">The demo below is set in a home health agency, but the same screens fit a clinic front desk, a nursing-home floor, or a hospital unit. Tap a conversation, send a message, place a secure voice or video call with the buttons in the chat header, mark a message urgent, revoke a staff member in Admin. Every action writes to the Audit Log — just like the real product would. Nothing you type here leaves this page.</p>
+  <div style="background:#e6f4f1;border:1.5px solid #0b7663;border-radius:14px;padding:14px 16px;max-width:72ch;margin:12px 0">
+  <p style="margin:0 0 6px;font-weight:800;font-size:1.08rem">👇 Try it yourself — it's easy:</p>
+  <p style="margin:0;line-height:1.7"><b>Step 1:</b> Tap a chat below — try <b>Care Team — North</b>.<br><b>Step 2:</b> Type your message in the box at the bottom of the chat.<br><b>Step 3:</b> Tap <b>Send ➤</b>. That's it — you're chatting!<br>Want more? Tap 📞 or 🎥 at the top of the chat to try a call. Tap <b>Admin</b> above to see how a staff member is removed. Everything you do is written to the <b>Audit Log</b>.</p>
+  <p class="muted" style="margin:8px 0 0">This demo is set in a home health agency, but the same screens fit a clinic, a nursing home, or a hospital. It uses made-up patients, and nothing you type here leaves this page.</p>
+</div>
 
   <div class="app" id="appShell">
     <div class="app-top">
@@ -210,6 +215,7 @@ footer{padding:28px 0 36px;color:var(--muted);font-size:.88rem}
       <div class="messenger" id="messenger">
         <div class="chatlist">
           <div class="chatlist-head"><input class="search" id="chatSearch" type="search" placeholder="Search chats or staff…" aria-label="Search chats"></div>
+          <div style="padding:9px 12px 2px;font-weight:800;color:#0b7663">👇 Tap a chat to open it</div>
           <div id="chatList"></div>
         </div>
         <div class="chatpane">
@@ -229,7 +235,7 @@ footer{padding:28px 0 36px;color:var(--muted);font-size:.88rem}
           <div class="messages" id="messages" aria-live="polite"></div>
           <form class="composer" id="composer">
             <button type="button" class="iconbtn" id="photoBtn" title="Attach a secure photo" aria-label="Attach secure photo">📷</button>
-            <input type="text" id="msgInput" placeholder="Type a secure message…" autocomplete="off" maxlength="300">
+            <input type="text" id="msgInput" placeholder="Type your message here…" autocomplete="off" maxlength="300">
             <label class="toggle"><input type="checkbox" id="urgentToggle"> Mark urgent</label>
             <button class="sendbtn" type="submit">Send ➤</button>
           </form>
